@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVELA SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. WARNA & FONT (ubah di sini) ===== */
+:root{
+  --bg:#f6f1ea;          /* latar halaman */
+  --card:#fffdf9;        /* latar kartu */
+  --teks:#2b2623;        /* warna teks utama */
+  --teks-lembut:#7a7068; /* teks sekunder */
+  --aksen:#8a5a44;       /* warna aksen/harga */
+  --garis:#e3d9cc;       /* garis pemisah */
+  --footer:#2b2623;      /* latar footer */
+  --font-judul:'Cormorant Garamond', Georgia, serif;
+  --font-isi:'Jost', Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--teks);font-family:var(--font-isi);font-weight:300;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--garis)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--font-judul);font-size:26px;font-weight:600;letter-spacing:.18em}
+.ikon{width:40px;height:40px;display:grid;place-items:center;font-size:20px}
+#cari{display:none;padding:0 0 12px}
+#cari.buka{display:block}
+#cari input{width:100%;padding:10px 14px;border:1px solid var(--garis);background:var(--card);font:inherit;color:var(--teks);outline:none}
+#menu{position:fixed;inset:0 auto 0 0;width:260px;background:var(--card);z-index:30;padding:70px 28px;transform:translateX(-100%);transition:transform .3s}
+#menu.buka{transform:none}
+#menu a{display:block;padding:12px 0;border-bottom:1px solid var(--garis)}
+#tutup{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25;display:none}
+#tutup.buka{display:block}
+
+/* Hero */
+.hero{padding:64px 20px;text-align:center;background:var(--hero,#e8dccd)}
+.hero h1,.hero h2{font-family:var(--font-judul);font-weight:500;letter-spacing:.06em}
+.hero h1{font-size:clamp(38px,8vw,64px)}
+.hero h2{font-size:clamp(28px,5vw,42px)}
+.hero p{color:var(--teks-lembut);margin-top:8px}
+.hero.kecil{padding:44px 20px}
+
+/* Gambar header: tinggi mengikuti rasio asli gambar, jadi tidak terpotong */
+.banner,.hero.gambar{max-width:1200px;margin:0 auto}
+.banner img{display:block;width:100%;height:auto}
+.hero.gambar{display:grid;padding:0;container-type:inline-size}
+.hero.gambar>*{grid-area:1/1;align-self:center;min-width:0}
+.hero.gambar img{display:block;width:100%;height:auto}
+.hero.gambar div{position:relative;padding:8px 16px}
+.hero.gambar h2{font-size:clamp(18px,4cqw,42px);line-height:1.2}
+.hero.gambar p{font-size:clamp(11px,1.8cqw,16px);margin-top:4px}
+
+/* Grid produk */
+
+/* Grid produk */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:28px 0 40px}
+@media(min-width:760px){.grid.empat{grid-template-columns:repeat(4,1fr)}}
+.produk{cursor:pointer}
+.foto{aspect-ratio:4/5;background:var(--warna,#ddd);overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.1em}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.produk:hover .foto img{transform:scale(1.04)}
+.produk h3{font-size:15px;font-weight:400;margin-top:10px}
+.harga{color:var(--aksen);font-weight:500;font-size:14px}
+.titik{display:flex;gap:5px;margin-top:6px}
+.titik i{width:11px;height:11px;border-radius:50%;border:1px solid var(--garis);background:var(--c)}
+
+/* Halaman detail */
+.detail{display:grid;gap:32px;padding:28px 0 60px}
+@media(min-width:760px){.detail{grid-template-columns:1fr 1fr;gap:56px;padding-top:44px}}
+.balik{display:inline-block;margin:20px 0 0;color:var(--teks-lembut);font-size:14px}
+.detail .foto{aspect-ratio:4/5}
+.detail h1{font-family:var(--font-judul);font-size:38px;font-weight:600;line-height:1.15}
+.detail .harga{font-size:22px;margin:6px 0 18px}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teks-lembut);margin:22px 0 8px}
+.palet{display:flex;gap:12px;flex-wrap:wrap}
+.palet button{width:38px;height:38px;border-radius:50%;background:var(--c);border:1px solid var(--garis);outline:2px solid transparent;outline-offset:3px}
+.palet button.aktif{outline-color:var(--teks)}
+.detail ul{list-style:none;border-top:1px solid var(--garis)}
+.detail li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--garis);font-size:14px}
+.detail li span:first-child{color:var(--teks-lembut)}
+
+/* Footer */
+footer{background:var(--footer);color:#d9cfc3;padding:48px 0 28px;margin-top:20px}
+footer .kolom{display:grid;gap:28px}
+@media(min-width:760px){footer .kolom{grid-template-columns:2fr 1fr 1fr}}
+footer h4{font-family:var(--font-judul);font-size:22px;color:#fff;letter-spacing:.12em;margin-bottom:10px}
+footer p,footer a{font-size:14px;display:block;margin-bottom:4px}
+footer small{display:block;margin-top:32px;padding-top:16px;border-top:1px solid #4a423c;font-size:12px;color:#9b9087}
+.kosong{padding:60px 0;text-align:center;color:var(--teks-lembut)}
+
+/* Jarak antara banner utama dan Koleksi Pilihan */
+#pilihan{
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <button class="ikon" id="btnMenu" aria-label="Menu">☰</button>
+      <a class="logo" href="#" id="logo"></a>
+      <button class="ikon" id="btnCari" aria-label="Cari">⌕</button>
+    </div>
+    <div id="cari"><input type="search" id="kolomCari" placeholder="Cari produk…"></div>
+  </div>
+</header>
+<nav id="menu"></nav>
+<div id="tutup"></div>
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="kolom">
+      <div><h4 id="fNama"></h4><p id="fTentang"></p></div>
+      <div><h4 style="font-size:17px">Kontak</h4><p id="fKontak"></p></div>
+      <div><h4 style="font-size:17px">Jam buka</h4><p id="fJam"></p></div>
+    </div>
+    <small id="fHak"></small>
+  </div>
+</footer>
+
+<script>
+/* ===== 2. DATA TOKO (ubah di sini) ===== */
+const TOKO = {
+  nama: "",
+  tagline: "",
+  tentang: "Katalog koleksi AVELA SHOP. Untuk informasi stok dan pemesanan, silakan hubungi kami.",
+  kontak: "WhatsApp: 0812-0000-0000<br>Instagram: @avelashop<br>Jakarta, Indonesia",
+  jam: "Senin – Sabtu<br>09.00 – 17.00 WIB"
+};
+
+/* ===== 3. KOLEKSI & PRODUK =====
+   - gambar: isi dengan nama file/alamat gambar, mis. "foto/aluna-hitam.jpg"
+     (kosongkan "" maka tampil blok warna sebagai pengganti)
+   - warna: tiap pilihan warna punya nama, kode hex, dan (opsional) gambar sendiri
+   - harga ditulis angka saja, otomatis menjadi format Rp
+*/
+const KOLEKSI = [
+  { id:"pilihan", judul:"", sub:"", tampil:"besar", bgHero:"#e8dccd", produk:[
+    { id:"jilbab-voal", nama:"Jilbab Pashmina Ceruty Babydoll Premium", harga:60000, gambar:"pashmina.jpeg",
+      deskripsi:"Pashmina Ceruty Babydoll memiliki ukuran lebar yang fleksibel sehingga mudah dibentuk menjadi berbagai gaya. Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial.",
+      info:{Bahan:"Ceruty Babydoll", Ukuran:"200 × 75 cm", Perawatan:"Cuci tangan, setrika suhu rendah"},
+      warna:[{n:"Maroon",c:"#550000",g:"pashmina dusty(1).jpeg"},{n:"Sage",c:"#a6b39a",g:"pashmina sage.jpeg"},{n:"Navy",c:"#003366",g:"pashmina navy.jpeg"}] },
+    { id:"jilbab-pashmina", nama:"Jilbab Pashmina Kaos", harga:50000, gambar:"pashmina kaos.jpeg",
+      deskripsi:"Tampil anggun dan stylish dengan Pashmina Kaos. Menggunakan bahan kaos jersey premium yang lembut, adem, dan elastis sehingga nyaman digunakan sepanjang hari. Memiliki ukuran lebar dengan model meleyot yang mudah diatur dan dibentuk untuk melengkapi berbagai gaya outfit.",
+      info:{Bahan:"Kaos Jersey Premium", Ukuran:"175 × 60 cm", Perawatan:"Cuci lembut, hindari pemutih, jangan disikat"},
+      warna:[{n:"Denim",c:"#729FD7",g:"pashmina denim.jpeg"},{n:"Dark Grey",c:"#5A5A5A",g:"pashmina darkgrey(1).jpeg"},{n:"Frapucino",c:"#B29484",g:"pashmina frapucino.jpeg"}] }
+  ]},
+  { id:"aluna", judul:"", sub:"", tampil:"grid", bgHero:"#d9c9b6", produk:[
+    { id:"aluna-navy", nama:"Abaya Aluna Cheongsam", harga:360000, gambar:"abaya aluna nevy.jpeg", warnaUtama:"#000080",
+      deskripsi:"Abaya dengan desain elegan yang memadukan potongan A-line melebar ke bawah dan kerah Shanghai yang memberikan sentuhan klasik. Dilengkapi detail kancing depan bergaya Cheongsam, resleting tersembunyi, serta aksen flui pada bagian depan yang membuat tampilan semakin anggun.",
+      info:{Bahan:"Katun", Ukuran:"All size (LD 110)", Perawatan:"Cuci lembut, Hindari pemutih, dan Setrika suhu rendah."},
+      warna:[{n:"Navy",c:"#000080",g:"abaya aluna nevy.jpeg"},{n:"Putih",c:"#FFFFFF",g:"abaya aluna putih.jpeg"},{n:"Sage",c:"#A5B299",g:"abaya aluna sage.jpeg"},{n:"Denim",c:"#729FD7",g:"abaya aluna denim.jpeg"}] },
+    { id:"aluna-ruffle", nama:"Abaya Aluna Ruffle", harga:315000, gambar:"abaya aluna dusty pink.jpeg", warnaUtama:"#D58A94",
+      deskripsi:"Abaya dengan desain simpel dan feminin yang memberikan kesan anggun saat dikenakan. Memiliki potongan A-line tanpa sambungan dengan bahan Wolfis yang adem, lembut, dan nyaman. Dilengkapi aksen kerut serta pita pada bagian lengan yang menambah sentuhan manis pada tampilan.",
+      info:{Bahan:"Wolfis", Ukuran:"All size (LD 110)", Perawatan:"Cuci lembut, Hindari pemutih, dan Setrika suhu rendah."},
+      warna:[{n:"Dusty Pink",c:"#D58A94",g:"abaya aluna dusty pink.jpeg"},{n:"Denim",c:"#729FD7",g:"abaya aluna ruffle denim.jpeg"},{n:"Mocha",c:"#8c6a55",g:"abaya aluna ruffle mocha.jpeg"}] },
+    { id:"aluna-milo", nama:"Abaya Aluna Pleated", harga:325000, gambar:"abaya aluna milo(1).jpeg", warnaUtama:"#9e742",
+      deskripsi:"Abaya dengan potongan A-line yang anggun dan elegan. Dilengkapi detail wiru pada bagian depan rok serta aksen kancing yang mempercantik tampilan. Memiliki tali pengatur pinggang yang dapat disesuaikan, sehingga memberikan kesan feminin dan nyaman",
+      info:{Bahan:"Premium Nida", Ukuran:"All size (LD 110)", Perawatan:"Cuci lembut, Hindari pemutih, dan Setrika suhu rendah."},
+      warna:[{n:"Milo",c:"#8c6a55",g:"abaya aluna milo(1).jpeg"},{n:"Hitam",c:"#000000",g:"abaya aluna pleated hitam.jpeg"}] },
+    { id:"aluna-TwoTone", nama:"Abaya Aluna Two Tone", harga:330000, gambar:"abaya aluna two tone biru muda.jpeg", warnaUtama:"#d8a9a9",
+      deskripsi:"Abaya dengan desain two tone yang memadukan dua warna dalam satu tampilan. Memiliki potongan A-line yang flowy, dilengkapi aksen tali samping dan detail kombinasi pada bagian lengan serta rok. Desainnya memberikan kesan feminin, anggun, dan nyaman digunakan untuk berbagai aktivitas.",
+      info:{Bahan:"Premium Nida", Ukuran:"All size (LD 110)", Perawatan:"Cuci lembut, Hindari pemutih, dan Setrika suhu rendah."},
+      warna:[{n:"Biru Muda",c:"#628ECB",g:"abaya aluna two tone biru muda.jpeg"},{n:"Soft Grape",c:"#88598B",g:"abaya aluna two tone soft grape.jpeg"},{n:"Army",c:"#9DA284",g:"abaya aluna two tone army.jpeg"}] }
+  ]},
+  { id:"blazer", judul:"", sub:"", tampil:"grid2", bgHero:"#cdbfae", produk:[
+    { id:"blazer-hitam", nama:"Abaya Turkey Blazer", harga:379000, gambar:"Abaya blazer maroon.jpeg", warnaUtama:"#222222",
+      deskripsi:"Abaya Turkey dengan aksen bordir elegan pada bagian depan, dada, dan ujung lengan. Memiliki potongan longgar dan lebar yang memberikan kesan anggun, feminin, serta nyaman digunakan dalam berbagai kesempatan.",
+      info:{Bahan:"Premium Nida", Ukuran:"S / M / L / XL", Perawatan:"Cuci lembut, Hindari pemutih, dan Setrika suhu rendah."},
+      warna:[{n:"Maroon",c:"#550000",g:""},{n:"Emerald Blue",c:"#0E3A66",g:"Abaya blazer emerald.jpeg"}] },
+    { id:"blazer-pink", nama:"Abaya Aluna V-Blazer", harga:389000, gambar:"Abaya blazer abu.jpeg", warnaUtama:"#d8a9a9",
+      deskripsi:"Abaya Aluna Blazer yang memadukan desain gamis panjang dan vest tanpa lengan. Dilengkapi aksen list kontras serta detail kancing depan yang memberikan sentuhan stylish dan fashionable. Cocok digunakan untuk acara formal maupun aktivitas sehari-hari.",
+      info:{Bahan:"Sabrina Anti UV", Ukuran:"S / M / L", Perawatan:"Dry clean disarankan"},
+      warna:[{n:"Abu-abu",c:"#808080",g:"Abaya blazer abu.jpeg"},{n:"Beige",c:"#e6d7bf",g:"Abaya blazer beige.jpeg"}] }
+  ]}
+];
+
+/* ===== 4. KODE PROGRAM (umumnya tidak perlu diubah) ===== */
+const rp = n => "Rp " + n.toLocaleString("id-ID");
+const semua = KOLEKSI.flatMap(k => k.produk);
+const app = document.getElementById("app");
+
+function foto(src, warna, alt){
+  return src ? `<img src="${src}" alt="${alt}">` : `<span>FOTO PRODUK</span>`;
+}
+function kartu(p){
+  const titik = p.warna.map(w=>`<i style="--c:${w.c}"></i>`).join("");
+  return `<a class="produk" href="#${p.id}">
+    <div class="foto" style="--warna:${p.warnaUtama||p.warna[0].c}">${foto(p.gambar,"",p.nama)}</div>
+    <h3>${p.nama}</h3><div class="harga">${rp(p.harga)}</div>
+    <div class="titik">${titik}</div></a>`;
+}
+// Gambar header tiap koleksi (kiri: id koleksi, kanan: nama file)
+const GAMBAR_HEADER = {
+  pilihan: "koleksi pilihan avela.png",
+  aluna: "header abaya aluna.png",
+  blazer: "header abaya blezer.png"
+};
+function beranda(daftar){
+  let h = `<section class="banner"><img src="header avela.jpeg" alt="${TOKO.nama} - ${TOKO.tagline}"></section>`;
+  daftar.forEach(k=>{
+    if(!k.produk.length) return;
+    const kecil = k.tampil==="besar" ? "" : "kecil";
+    const img = GAMBAR_HEADER[k.id];
+    h += `<section class="hero ${kecil} ${img?"gambar":""}" id="${k.id}" style="--hero:${k.bgHero}">${img?`<img src="${img}" alt="">`:""}<div><h2>${k.judul}</h2><p>${k.sub}</p></div></section>
+      <div class="wrap"><div class="grid ${k.tampil==="grid"?"empat":""}">${k.produk.map(kartu).join("")}</div></div>`;
+  });
+  if(!daftar.length) h += `<p class="kosong">Produk tidak ditemukan.</p>`;
+  app.innerHTML = h;
+}
+function halamanDetail(p){
+  document.title = p.nama + " – " + TOKO.nama;
+  const w = p.warna[0];
+  app.innerHTML = `<div class="wrap"><a class="balik" href="#">← Kembali ke katalog</a>
+    <div class="detail">
+      <div class="foto" id="dFoto" style="--warna:${w.c}">${foto(w.g||p.gambar,w.c,p.nama)}</div>
+      <div>
+        <h1>${p.nama}</h1><div class="harga">${rp(p.harga)}</div>
+        <p>${p.deskripsi}</p>
+        <div class="label">Pilihan warna: <b id="dNamaWarna" style="font-weight:500;color:var(--teks)">${w.n}</b></div>
+        <div class="palet">${p.warna.map((x,i)=>`<button class="${i?"":"aktif"}" data-i="${i}" style="--c:${x.c}" aria-label="${x.n}"></button>`).join("")}</div>
+        <div class="label">Detail produk</div>
+        <ul>${Object.entries(p.info).map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join("")}</ul>
+      </div></div></div>`;
+  document.querySelectorAll(".palet button").forEach(b=>b.onclick=()=>{
+    const x = p.warna[b.dataset.i];
+    document.querySelectorAll(".palet button").forEach(o=>o.classList.remove("aktif"));
+    b.classList.add("aktif");
+    document.getElementById("dNamaWarna").textContent = x.n;
+    const f = document.getElementById("dFoto");
+    f.style.setProperty("--warna", x.c);
+    f.innerHTML = foto(x.g||p.gambar, x.c, p.nama);
+  });
+}
+function rute(){
+  const id = location.hash.slice(1);
+  const p = semua.find(x=>x.id===id);
+  tutupMenu(); window.scrollTo(0,0);
+  if(p) return halamanDetail(p);
+  document.title = TOKO.nama;
+  beranda(KOLEKSI);
+  const target = document.getElementById(id);
+  if(target) target.scrollIntoView();
+}
+
+/* Menu, pencarian, footer */
+const menu = document.getElementById("menu"), tutup = document.getElementById("tutup");
+function tutupMenu(){menu.classList.remove("buka");tutup.classList.remove("buka")}
+document.getElementById("btnMenu").onclick=()=>{menu.classList.add("buka");tutup.classList.add("buka")};
+tutup.onclick = tutupMenu;
+menu.innerHTML = `<a href="#">Beranda</a>` + KOLEKSI.map(k=>`<a href="#${k.id}">${k.judul}</a>`).join("");
+document.getElementById("btnCari").onclick=()=>{
+  const c = document.getElementById("cari"); c.classList.toggle("buka");
+  if(c.classList.contains("buka")) document.getElementById("kolomCari").focus();
+};
+document.getElementById("kolomCari").oninput = e=>{
+  const q = e.target.value.trim().toLowerCase();
+  if(location.hash) history.replaceState(null,"",location.pathname);
+  beranda(KOLEKSI.map(k=>({...k,produk:k.produk.filter(p=>p.nama.toLowerCase().includes(q))})).filter(k=>k.produk.length));
+};
+const logo = document.getElementById("logo"); logo.textContent = TOKO.nama;
+document.getElementById("fNama").textContent = TOKO.nama;
+document.getElementById("fTentang").textContent = TOKO.tentang;
+document.getElementById("fKontak").innerHTML = TOKO.kontak;
+document.getElementById("fJam").innerHTML = TOKO.jam;
+document.getElementById("fHak").textContent = "© " + new Date().getFullYear() + " " + TOKO.nama;
+
+window.addEventListener("hashchange", rute);
+rute();
+</script>
+</body>
+</html>
